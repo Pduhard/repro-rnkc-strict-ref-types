@@ -1,0 +1,2 @@
+patchedDependencies:
+  react-native-keyboard-controller@1.25.0: patches/react-native-keyboard-controller@1.25.0.patch

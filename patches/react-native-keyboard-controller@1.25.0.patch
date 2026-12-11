@@ -1,0 +1,105 @@
+diff --git a/lib/typescript/components/KeyboardAvoidingView/index.d.ts b/lib/typescript/components/KeyboardAvoidingView/index.d.ts
+index ff2a9d25970016bea33e4f4e709dd64d595a3c7a..3ce7f4f599c03e4125e929bb858065978e8b5c4f 100644
+--- a/lib/typescript/components/KeyboardAvoidingView/index.d.ts
++++ b/lib/typescript/components/KeyboardAvoidingView/index.d.ts
+@@ -45,36 +45,5 @@ export type KeyboardAvoidingViewProps = KeyboardAvoidingViewBaseProps & {
+  * </KeyboardAvoidingView>
+  * ```
+  */
+-declare const KeyboardAvoidingView: React.ForwardRefExoticComponent<{
+-    /**
+-     * Controls whether this `KeyboardAvoidingView` instance should take effect.
+-     * This is useful when more than one is on the screen. Defaults to true.
+-     */
+-    enabled?: boolean;
+-    /**
+-     * Distance between the top of the user screen and the React Native view. This
+-     * may be non-zero in some cases. Defaults to 0.
+-     */
+-    keyboardVerticalOffset?: number;
+-    /**
+-     * When `true`, the view automatically detects its position on screen,
+-     * accounting for navigation headers, modals, and other layout offsets.
+-     * This means `keyboardVerticalOffset` becomes purely additive extra
+-     * space rather than compensation for unknown positioning.
+-     *
+-     * Defaults to `false` for backward compatibility.
+-     */
+-    automaticOffset?: boolean;
+-} & ViewProps & {
+-    /**
+-     * Specify how to react to the presence of the keyboard.
+-     */
+-    behavior?: "height" | "padding" | "position" | "translate-with-padding";
+-    /**
+-     * Style of the content container when `behavior` is 'position'.
+-     */
+-    contentContainerStyle?: ViewProps["style"];
+-} & {
+-    children?: React.ReactNode | undefined;
+-} & React.RefAttributes<View>>;
++declare const KeyboardAvoidingView: React.ForwardRefExoticComponent<React.PropsWithChildren<KeyboardAvoidingViewProps> & React.RefAttributes<React.ComponentRef<typeof View>>>;
+ export default KeyboardAvoidingView;
+diff --git a/lib/typescript/components/KeyboardEffects/index.d.ts b/lib/typescript/components/KeyboardEffects/index.d.ts
+index 0bd3458bab19d7b38ca7820c9d5fff2f7fd5889d..73fad38a92b629d3a47d310ac903c624bc6b278a 100644
+--- a/lib/typescript/components/KeyboardEffects/index.d.ts
++++ b/lib/typescript/components/KeyboardEffects/index.d.ts
+@@ -33,28 +33,5 @@ export type KeyboardEffectsProps = {
+  * </KeyboardEffects>
+  * ```
+  */
+-declare const KeyboardEffects: React.ForwardRefExoticComponent<{
+-    /**
+-     * Whether the keyboard backdrop should be translucent.
+-     *
+-     * @default false
+-     */
+-    translucent?: boolean;
+-    /**
+-     * Whether the effect view should match the keyboard's rounded top corners.
+-     *
+-     * Set to `false` when the effect should fully cover the keyboard bounds.
+-     *
+-     * @default true
+-     */
+-    rounded?: boolean;
+-} & {
+-    offset?: {
+-        closed?: number;
+-        opened?: number;
+-    };
+-    enabled?: boolean;
+-} & import("react-native").ViewProps & {
+-    children?: React.ReactNode | undefined;
+-} & React.RefAttributes<View>>;
++declare const KeyboardEffects: React.ForwardRefExoticComponent<React.PropsWithChildren<KeyboardEffectsProps> & React.RefAttributes<React.ComponentRef<typeof View>>>;
+ export default KeyboardEffects;
+diff --git a/lib/typescript/components/KeyboardStickyView/index.d.ts b/lib/typescript/components/KeyboardStickyView/index.d.ts
+index b4a94bb87b92d8119ebfaab8d3bc6cbd9653b5de..b1e6c29d2ce44ada3c0e88fc8bb45943ac90a2bc 100644
+--- a/lib/typescript/components/KeyboardStickyView/index.d.ts
++++ b/lib/typescript/components/KeyboardStickyView/index.d.ts
+@@ -30,23 +30,5 @@ export type KeyboardStickyViewProps = {
+  * </KeyboardStickyView>
+  * ```
+  */
+-declare const KeyboardStickyView: React.ForwardRefExoticComponent<{
+-    /**
+-     * Specify additional offset to the view for given keyboard state.
+-     */
+-    offset?: {
+-        /**
+-         * Adds additional `translateY` when keyboard is close. By default `0`.
+-         */
+-        closed?: number;
+-        /**
+-         * Adds additional `translateY` when keyboard is open. By default `0`.
+-         */
+-        opened?: number;
+-    };
+-    /** Controls whether this `KeyboardStickyView` instance should take effect. Default is `true`. */
+-    enabled?: boolean;
+-} & ViewProps & {
+-    children?: React.ReactNode | undefined;
+-} & React.RefAttributes<View>>;
++declare const KeyboardStickyView: React.ForwardRefExoticComponent<React.PropsWithChildren<KeyboardStickyViewProps> & React.RefAttributes<React.ComponentRef<typeof View>>>;
+ export default KeyboardStickyView;
