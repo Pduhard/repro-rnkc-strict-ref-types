@@ -1,8 +1,9 @@
 {
   "name": "repro-rnkc-strict-ref-types",
   "private": true,
+  "packageManager": "pnpm@11.24.0",
   "scripts": {
-    "test": "tsc -p tsconfig.json && tsc -p tsconfig.legacy.json"
+    "test": "tsc -p tsconfig.legacy.json && tsc -p tsconfig.json"
   },
   "dependencies": {
     "react": "19.3.0",

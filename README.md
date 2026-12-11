@@ -11,7 +11,7 @@ Under it, `View` is a function component and refs are typed with `ViewInstance`
 
 ```sh
 pnpm install --ignore-scripts
-pnpm test   # tsc -p tsconfig.json && tsc -p tsconfig.legacy.json
+pnpm test   # tsc -p tsconfig.legacy.json && tsc -p tsconfig.json
 ```
 
 - `App.tsx`: RN 0.89 default types, `useRef<ViewInstance>` and a callback ref.
