@@ -1,0 +1,19 @@
+{
+  "name": "repro-rnkc-strict-ref-types",
+  "private": true,
+  "scripts": {
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.legacy.json"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-native": "0.89.0",
+    "react-native-keyboard-controller": "1.25.0",
+    "react-native-reanimated": "4.8.1",
+    "react-native-worklets": "0.14.1"
+  },
+  "devDependencies": {
+    "@react-native/typescript-config": "0.89.0",
+    "@types/react": "^19.1.1",
+    "typescript": "5.8.3"
+  }
+}
